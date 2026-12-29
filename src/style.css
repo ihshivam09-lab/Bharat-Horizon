@@ -425,8 +425,21 @@ body:not(.mapping) :is(#actions, #shortcuts),
   #mobile-title { margin-top: 12px; font-size: 24px; }
   #mobile-description { max-width: 46ch; margin-bottom: 16px; }
 }
-.social-links {
+.social-box {
   margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.dev-credit {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 1px 4px #071922;
+}
+.social-links {
   display: flex;
   align-items: center;
   gap: 6px;
