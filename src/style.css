@@ -866,3 +866,80 @@ body:not(.driving) #lap-hud, .clean #lap-hud, #rankings [hidden] { display: none
   #lap-banner { top: 134px; right: auto; left: 12px; width: min(346px, 96vw); }
   #lap-score { font-size: 20px; }
 }
+
+#preview-page {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #071318;
+  transition: opacity 320ms ease;
+}
+#preview-page.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+#preview-page .preview-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+#preview-page .preview-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 3vw, 40px);
+  background: linear-gradient(to top, rgba(6, 18, 24, 0.85) 0%, rgba(6, 18, 24, 0.15) 35%, transparent 65%);
+}
+#preview-page .preview-brand {
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 900;
+  transform: skew(-11deg);
+  letter-spacing: -0.02em;
+}
+#preview-page .preview-brand i {
+  width: 1.05em;
+  height: 0.72em;
+}
+#preview-page .preview-brand b {
+  color: #ffbd38;
+}
+#preview-page .preview-actions {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 12px;
+}
+#preview-enter {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 30px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff9933, #ffbd38);
+  color: #0e1d24;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+#preview-enter:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+#preview-enter kbd {
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(14, 29, 36, 0.16);
+  font-size: 12px;
+  font-weight: 800;
+}

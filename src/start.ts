@@ -38,15 +38,46 @@ async function warmScene(signal: AbortSignal) {
 const [{ showMap }, { sound }] = await Promise.all([import('./mapMenu.ts'), import('./sound.ts')])
 const audio = sound()
 let first: MapChoice | undefined
-if (!location.hash || location.hash === '#map') {
+const previewPage = document.querySelector<HTMLElement>('#preview-page')
+const previewEnter = document.querySelector<HTMLButtonElement>('#preview-enter')
+if (previewPage && previewEnter && (!location.hash || location.hash === '#map')) {
   const loading = document.querySelector('#loading')!
   loading.remove()
-  const menu = showMap(0, audio)
   const preload = new AbortController()
   void warmScene(preload.signal).catch(() => { /* Play can load on demand. */ })
+  await new Promise<void>(resolve => {
+    const dismiss = () => {
+      previewPage.classList.add('hidden')
+      setTimeout(() => previewPage.remove(), 340)
+      window.removeEventListener('keydown', onKey, true)
+      resolve()
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.code === 'Enter' || e.code === 'Space') {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        dismiss()
+      }
+    }
+    previewEnter.addEventListener('click', dismiss, { once: true })
+    window.addEventListener('keydown', onKey, true)
+  })
+  const menu = showMap(0, audio)
   first = await menu
   preload.abort()
   document.body.append(loading)
+} else {
+  previewPage?.remove()
+  if (!location.hash || location.hash === '#map') {
+    const loading = document.querySelector('#loading')!
+    loading.remove()
+    const menu = showMap(0, audio)
+    const preload = new AbortController()
+    void warmScene(preload.signal).catch(() => { /* Play can load on demand. */ })
+    first = await menu
+    preload.abort()
+    document.body.append(loading)
+  }
 }
 
 // A tap on W can end while the world is loading. Keep a held accelerator
