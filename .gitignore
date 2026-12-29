@@ -4,3 +4,5 @@ dist/
 
 # Local offline frames and videos
 /renders/
+.vercel
+.env*

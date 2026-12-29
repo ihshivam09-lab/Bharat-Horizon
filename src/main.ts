@@ -137,8 +137,8 @@ function restartFrames() {
 function preview(position: number, animate = false) {
   if (mode !== 'route') {
     change('route')
-    title.textContent = 'North Shore'
-    subtitle.textContent = 'Skyline GT-R  ·  Chase camera'
+    title.textContent = 'THE BEAUTY OF BHARAT'
+    subtitle.textContent = 'WE LOVE INDIA  ·  Chase camera'
   }
   if (s !== position) dust.clear()
   s = position === length ? length : wrap(position)
@@ -252,13 +252,13 @@ function simulate(dt: number) {
   if (drift) readout(status, drift)
   else if (car.forward < -0.1) readout(status, 'Reverse')
   else if (input.handbrake) readout(status, 'Handbrake')
-  else readout(status, car.braking ? 'Braking' : 'Skyline GT-R')
+  else readout(status, car.braking ? 'Braking' : 'WE LOVE INDIA')
 }
 function viewpoint(index: number) {
   const [name, x, z, azimuth, village] = views[index]
   change('view')
   title.textContent = name
-  subtitle.textContent = 'North Shore  /  ' + String(index + 1).padStart(2, '0')
+  subtitle.textContent = 'THE BEAUTY OF BHARAT  /  ' + String(index + 1).padStart(2, '0')
   const road = nearby(x, z)
   // Beyond the spatial index, Drive starts at the corresponding turnoff.
   const turnoff = index === 9 ? villagePiers[0].path[0] : village?.turnoff

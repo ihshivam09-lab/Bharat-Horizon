@@ -425,17 +425,22 @@ body:not(.mapping) :is(#actions, #shortcuts),
   #mobile-title { margin-top: 12px; font-size: 24px; }
   #mobile-description { max-width: 46ch; margin-bottom: 16px; }
 }
-#github {
+.social-links {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.social-btn {
   display: grid;
   place-items: center;
-  margin-left: auto;
   width: 44px;
   height: 44px;
   border-radius: 8px;
   color: white;
 }
-#github svg { width: 24px; filter: drop-shadow(0 1px 4px #071922); }
-#github:is(:hover, :focus-visible) { background: #ffffff22; }
+.social-btn svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 4px #071922); }
+.social-btn:is(:hover, :focus-visible) { background: #ffffff22; }
 #shortcuts {
   position: absolute;
   right: var(--edge);

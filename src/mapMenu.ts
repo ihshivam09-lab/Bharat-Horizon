@@ -27,7 +27,7 @@ export function showMap(station: number, audio: ReturnType<typeof sound>) {
     trace.setAttribute('viewBox', `0 0 ${mapWidth} ${mapHeight}`)
     trace.querySelector('polyline')!.setAttribute('points', course.map(p => p.x + ',' + p.y).join(' '))
   }
-  document.querySelector('h1')!.textContent = 'North Shore'
+  document.querySelector('h1')!.textContent = 'THE BEAUTY OF BHARAT'
   document.querySelector('#subtitle')!.textContent = 'Bharat Horizon  ·  ' + ((length * meters) / 1000).toFixed(2) + ' km loop'
   document.body.classList.add('mapping')
   map.hidden = false

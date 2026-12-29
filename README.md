@@ -1,8 +1,10 @@
-# Bharat Horizon · North Shore
+# Bharat Horizon · THE BEAUTY OF BHARAT
 
-![A blue Skyline GT-R drifting above the lake in Bharat Horizon](public/og.jpg)
+![Bharat Horizon — One Nation. One Horizon. Unlimited Speed.](public/og.jpg)
 
-Take a Nissan Skyline GT-R R34 around a 3.56 km dirt circuit in Bharat Horizon. Climb the cedar switchbacks, slide through the rice terraces and follow the cherry trees back to the lake.
+**Play Live:** https://bharathorizon.vercel.app
+
+Take a rally car around a 3.56 km dirt circuit in **THE BEAUTY OF BHARAT**. Climb the cedar switchbacks, slide through the rice terraces and follow the cherry trees back to the lake.
 
 ## Play
 
