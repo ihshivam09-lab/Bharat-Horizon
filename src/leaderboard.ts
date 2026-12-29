@@ -104,11 +104,11 @@ function generateName() {
 
 function getName() {
   try {
-    const current = localStorage.getItem('fuji-name')
+    const current = localStorage.getItem('bharat-horizon-name')
     if (current) return current
   } catch { /* Use a session name when storage is disabled. */ }
   const name = generateName()
-  try { localStorage.setItem('fuji-name', name) } catch { /* Session only. */ }
+  try { localStorage.setItem('bharat-horizon-name', name) } catch { /* Session only. */ }
   return name
 }
 
@@ -175,7 +175,7 @@ form.onsubmit = e => {
     try {
       await write('PATCH', { name: next })
       name = next
-      try { localStorage.setItem('fuji-name', name) } catch { /* Session only. */ }
+      try { localStorage.setItem('bharat-horizon-name', name) } catch { /* Session only. */ }
       showName()
       nameStatus.textContent = 'Name updated on both leaderboards.'
       if (dialog.open) load(board)

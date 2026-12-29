@@ -1,4 +1,4 @@
-# Fuji Drift
+# Bharat Horizon
 
 A blue **Nissan Skyline GT-R (R34)** swings sideways on pale dirt. Four round taillights glow through the dust. Close to the road, grass and cherry blossoms rush past in a blur. On the horizon, snowcapped Fuji barely moves.
 

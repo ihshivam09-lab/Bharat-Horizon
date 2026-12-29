@@ -67,7 +67,7 @@ export const views: [name: string, x: number, z: number, heading: number, villag
   ['Village shop', 795, 780, 302],
   ['Shrine approach', approachX, approachZ, 360 - MathUtils.radToDeg(shrine.yaw)],
   ['Cedar hairpin', 365, 330, 57],
-  ['Fuji lookout', lookout.x, lookout.z, lookout.heading],
+  ['Horizon lookout', lookout.x, lookout.z, lookout.heading],
   ['Upper bridge', 617, 211, 93],
   ['Timber yard', 856, 154, 80],
   ['Farm bends', 1212, 491, 263],

@@ -38,7 +38,7 @@ async function save(db: Database, player: string, name: string, run: Run, crossi
 export async function leaderboard(request: Request, db: Database) {
   const url = new URL(request.url)
   const cookie = request.headers.get('cookie') ?? ''
-  const player = cookie.match(/(?:^|;\s*)fuji_driver=([a-f0-9-]{36})(?:;|$)/)?.[1]
+  const player = cookie.match(/(?:^|;\s*)bharat_horizon_driver=([a-f0-9-]{36})(?:;|$)/)?.[1]
   if (request.method === 'GET') {
     const board = url.searchParams.get('board') ?? 'drift'
     if (board !== 'drift' && board !== 'time') return error('Unknown leaderboard.')
@@ -105,7 +105,7 @@ export async function leaderboard(request: Request, db: Database) {
   const token = await save(db, id, body.name, verified.run, verified.crossing)
   return Response.json({ ...verified.run, token }, { headers: {
     ...headers,
-    'Set-Cookie': 'fuji_driver=' + id + '; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax' +
+    'Set-Cookie': 'bharat_horizon_driver=' + id + '; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax' +
       (url.protocol === 'https:' ? '; Secure' : '')
   } })
 }

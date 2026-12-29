@@ -1,4 +1,4 @@
-# Fuji Drift development notes
+# Bharat Horizon development notes
 
 Drive the [Skyline GT-R](assets/r34/README.md) around a 3.56 km Three.js circuit in the foothills of Mount Fuji. Explore the [camera gallery](concept/north-shore-spots.html) or browse the [field studies and surface sources](concept/photoreal/fieldwork.md).
 

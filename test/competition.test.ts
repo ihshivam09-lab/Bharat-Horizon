@@ -180,7 +180,7 @@ test('existing copies collapse before the top 100 cutoff and distinct laps keep 
     ...Array.from({ length: 97 }, (_, i) => row('Racer' + i, 82863 - i, 2611, 260158)),
     row('Mine', 100, 10, 300000, player)
   ])
-  const request = new Request('https://test.invalid/api/leaderboard', { headers: { cookie: 'fuji_driver=' + player } })
+  const request = new Request('https://test.invalid/api/leaderboard', { headers: { cookie: 'bharat_horizon_driver=' + player } })
   const { top, best }: Standings = await (await leaderboard(request, db)).json()
   assert.deepEqual(top.map(entry => entry.rank), Array.from({ length: 100 }, (_, i) => i + 1))
   assert.deepEqual(top.slice(0, 4).map(entry => entry.name), ['Driver0', 'OtherDistance', 'OtherTime', 'Racer0'])
@@ -217,7 +217,7 @@ test('flying laps use the prior verified crossing and a rename follows both best
   const cookie = first.headers.get('set-cookie')!.split(';')[0]
   const previous = (await first.json()).token
   const second = { name, recording: laps[1].recording, previous }
-  assert.equal((await write('POST', second, 'fuji_driver=' + crypto.randomUUID())).status, 400)
+  assert.equal((await write('POST', second, 'bharat_horizon_driver=' + crypto.randomUUID())).status, 400)
   const response = await write('POST', second, cookie)
   const { token, ...result } = await response.json()
   assert.ok(token && token !== previous)

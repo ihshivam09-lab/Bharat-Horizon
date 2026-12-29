@@ -1,8 +1,8 @@
-# Fuji Drift · North Shore
+# Bharat Horizon · North Shore
 
-![A blue Skyline GT-R drifting above the lake at Mount Fuji](public/og.jpg)
+![A blue Skyline GT-R drifting above the lake in Bharat Horizon](public/og.jpg)
 
-Take a Nissan Skyline GT-R R34 around a 3.56 km dirt circuit at the foot of Mount Fuji. Climb the cedar switchbacks, slide through the rice terraces and follow the cherry trees back to the lake.
+Take a Nissan Skyline GT-R R34 around a 3.56 km dirt circuit in Bharat Horizon. Climb the cedar switchbacks, slide through the rice terraces and follow the cherry trees back to the lake.
 
 ## Play
 
@@ -36,6 +36,6 @@ Laps post automatically under a generated public name. Open **Leaderboard** on t
 
 Built with TypeScript and Three.js. The driving simulation runs at 120 Hz and samples the road under each tire.
 
-To play locally, clone the [GitHub repository](https://github.com/diffusionstudio/fuji-drift). With Node.js 22.18+ installed, run `npm ci` and `npm run dev`, then open [Fuji Drift](http://127.0.0.1:5173/).
+To play locally, clone the [GitHub repository](https://github.com/ihshivam09-lab/Bharat-Horizon). With Node.js 22.18+ installed, run `npm ci` and `npm run dev`, then open [Bharat Horizon](http://127.0.0.1:5173/).
 
 [Development notes](DEVELOPMENT.md) · [MIT License](LICENSE) © 2026 Diffusion Studio Inc.

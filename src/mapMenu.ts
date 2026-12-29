@@ -28,7 +28,7 @@ export function showMap(station: number, audio: ReturnType<typeof sound>) {
     trace.querySelector('polyline')!.setAttribute('points', course.map(p => p.x + ',' + p.y).join(' '))
   }
   document.querySelector('h1')!.textContent = 'North Shore'
-  document.querySelector('#subtitle')!.textContent = 'Mount Fuji  ·  ' + ((length * meters) / 1000).toFixed(2) + ' km loop'
+  document.querySelector('#subtitle')!.textContent = 'Bharat Horizon  ·  ' + ((length * meters) / 1000).toFixed(2) + ' km loop'
   document.body.classList.add('mapping')
   map.hidden = false
   const pin = mapPoint(station)
