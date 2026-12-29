@@ -33,10 +33,17 @@ import { daylight, sunDirection, villageLight } from './daylight.ts'
 
 const canvas = document.querySelector('canvas')!
 const loading = document.querySelector<HTMLElement>('#loading')!
+const loadingPct = document.querySelector<HTMLElement>('#loading-pct')
+const setProgress = (fraction: number) => {
+  const clamped = Math.max(0, Math.min(1, fraction))
+  loading.style.setProperty('--ready', String(clamped))
+  if (loadingPct) loadingPct.textContent = `${Math.round(clamped * 100)}%`
+}
+setProgress(0.02)
 const renderer = worldRenderer(canvas)
 const { scene, sun, skyLight, sky, probe, props, time, roadMesh, flutter, showMeadow,
   vehicle, floatBoats, reflectMountains } = await buildWorld(renderer, fraction => {
-  loading.style.setProperty('--ready', String(.07 + .77 * fraction))
+  setProgress(0.05 + 0.85 * fraction)
 }).catch(error => {
   loading.textContent = 'Could not load the scene. Reload to try again.'
   throw error
@@ -473,7 +480,7 @@ export async function startGame(soundEngine: ReturnType<typeof sound>, first?: M
   else launch()
   if (mode === 'map') return
   await prepareDrive()
-  loading.style.setProperty('--ready', '1')
+  setProgress(1)
   restartFrames()
 }
 
