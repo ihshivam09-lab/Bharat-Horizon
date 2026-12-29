@@ -45,16 +45,16 @@ header {
   letter-spacing: 0.19em;
 }
 i {
-  width: 21px;
+  width: 24px;
   height: 12px;
   transform: skew(-24deg);
   background: linear-gradient(
     to right,
-    #ffbd38 50%,
-    transparent 50% 63%,
-    #ffbd38 63% 84%,
-    transparent 84% 92%,
-    #ffbd38 92%
+    #ff9933 25%,
+    transparent 25% 37.5%,
+    #ffffff 37.5% 62.5%,
+    transparent 62.5% 75%,
+    #138808 75%
   );
 }
 h1 {
