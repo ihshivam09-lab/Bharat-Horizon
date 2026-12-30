@@ -1,4 +1,5 @@
-import { bridgeClearance, bridges, clamp, frame, lerp, meters, moisture, nearby, rails, retainingWalls, smooth, surface, wrap } from './map.ts'
+import { bridgeClearance, bridges, clamp, frame, ground, lerp, meters, moisture, nearby, rails, retainingWalls, sideRoadInfo, smooth, surface, wrap } from './map.ts'
+import { collideWorld } from './colliders.ts'
 import { idle, powertrain } from './powertrain.ts'
 import { radius, runningGear, suspend, wheelbase } from './ride.ts'
 
@@ -102,8 +103,31 @@ function boundary(s: number, side: number) {
 // Resolve the component into the rail, retaining tangential speed on glancing hits.
 function contact(car: Car) {
   const road = nearby(car.x, car.z)
-  car.s = wrap(road.s)
-  if (road.d < 3) return false
+  if (Number.isFinite(road.d)) car.s = wrap(road.s)
+  const sideRoad = sideRoadInfo(car.x, car.z)
+  if (sideRoad.dist < sideRoad.halfWidth + 9) {
+    const maxOffset = sideRoad.halfWidth + 4.5
+    let sideHit = false
+    if (road.d > 9 && sideRoad.dist > maxOffset) {
+      const push = sideRoad.dist - maxOffset
+      car.x -= push * sideRoad.nx
+      car.z -= push * sideRoad.nz
+      const sin = Math.sin(car.yaw),
+        cos = Math.cos(car.yaw)
+      const along = sideRoad.nx * sin - sideRoad.nz * cos,
+        across = sideRoad.nx * cos + sideRoad.nz * sin
+      const impact = along * car.forward + across * car.sideways
+      if (impact > 0) {
+        car.impact = Math.max(car.impact, impact)
+        car.forward -= 1.05 * impact * along
+        car.sideways -= 1.05 * impact * across
+      }
+      sideHit = true
+    }
+    return collideWorld(car) || sideHit
+  }
+  const objHit = collideWorld(car)
+  if (road.d < 3) return objHit
   const { p, right } = frame(car.s)
   const side = Math.sign((car.x - p.x) * right.x + (car.z - p.z) * right.z)
   const nx = side * right.x,
@@ -115,7 +139,7 @@ function contact(car: Car) {
   const edge = boundary(car.s, side)
   const extent = (0.9 * Math.abs(across) + 2.3 * Math.abs(along)) / meters
   const penetration = (car.x - p.x) * nx + (car.z - p.z) * nz + extent - edge
-  if (penetration <= 0) return false
+  if (penetration <= 0) return objHit
   car.x -= penetration * nx
   car.z -= penetration * nz
   const impact = along * car.forward + across * car.sideways
@@ -158,8 +182,10 @@ function nitro(car: Car, input: Input) {
   return 14 * (1 - smooth(car.forward, 30, 52))
 }
 
+type DriveSpec = { powerScale: number; maxSpeedScale: number; gripScale: number }
+
 // Single-track model. Forces are divided by vehicle mass (m/s²).
-function integrate(car: Car, input: Input, grip: number, slope: number, drag: number, gravel: boolean) {
+function integrate(car: Car, input: Input, grip: number, slope: number, drag: number, gravel: boolean, spec?: DriveSpec) {
   const u = car.forward,
     v = car.sideways
   const speed = Math.abs(u)
@@ -170,7 +196,7 @@ function integrate(car: Car, input: Input, grip: number, slope: number, drag: nu
   const pressure = clamp(Number(input.brake), 0, 1)
   const reverse = pressure > 0 && !pedal && !lock
   car.brakeTime = reverse && u <= 0.1 ? car.brakeTime + step : 0
-  const backing = car.brakeTime > 0.32 || (reverse && u < -0.1)
+  const backing = car.brakeTime > 0.15 || (reverse && u < -0.1)
   const stopping = u < -0.1 && pedal > 0
   const footBrake = backing || lock ? 0 : stopping ? pedal : pressure
   car.braking = lock || footBrake > 0
@@ -200,7 +226,10 @@ function integrate(car: Car, input: Input, grip: number, slope: number, drag: nu
   const torque = powertrain(car,step,backing,slide)
   // With the wheels spinning, a change in torque mostly changes the
   // speed of the wheels. Only the remaining bite reaches the road.
-  const power = lerp(torque,1,.7*car.skid)*Math.min(10.3, (216 + 42 * smooth(speed, 26, 40)) / Math.max(1, speed))
+  const powerScale = spec?.powerScale ?? 1
+  const maxScale = spec?.maxSpeedScale ?? 1
+  const scaledSpeed = speed / maxScale
+  const power = powerScale * lerp(torque,1,.7*car.skid)*Math.min(10.3, (216 + 42 * smooth(scaledSpeed, 26, 40)) / Math.max(1, scaledSpeed))
   const scrub = fast * smooth(Math.abs(frontSlip), 0.09, 0.22)
   const thrust = car.braking ? 0 : car.gas * power * (1 - 0.8 * bite * scrub)
   const brake = footBrake * 0.94 * grip
@@ -232,11 +261,12 @@ function integrate(car: Car, input: Input, grip: number, slope: number, drag: nu
   const frontSide = front * cos + frontX * sin
   const lateral = frontSide + rear
   // Limit powered reversing without clipping momentum during a spin.
-  const reverseDrive = backing ? 4 * pressure * smooth(u, -8, -7.5) : 0
+  const reverseDrive = backing ? 7.5 * pressure * smooth(u, -14, -13) : 0
   const engine = rearDrive + frontDrive * cos - reverseDrive
   // Push along the nose even when the tires are sliding at full load.
   let forward = u + (engine + slope - fast * front * sin + nitro(car, input)) * step
-  const resistance = drag + frontBrake * cos + rearBrake + engineBrake
+  const aeroScale = 1 / (maxScale * maxScale)
+  const resistance = drag * aeroScale + frontBrake * cos + rearBrake + engineBrake
   forward -= clamp(forward, -resistance * step, resistance * step)
 
   // At speed only the moment of the tire forces and yaw damping turn
@@ -262,29 +292,36 @@ function integrate(car: Car, input: Input, grip: number, slope: number, drag: nu
 }
 
 // Return whether a physical boundary constrained the car this tick.
-export function drive(car: Car, input: Input) {
+export function drive(car: Car, input: Input, spec?: DriveSpec) {
   const { dir, p, right } = frame(car.s)
   const u = car.forward,
     v = car.sideways
   const sin = Math.sin(car.yaw),
     cos = Math.cos(car.yaw)
-  const slope = -gravity * dir.y * (dir.x * sin - dir.z * cos)
+  const distance = Math.abs((car.x - p.x) * right.x + (car.z - p.z) * right.z)
+  const sideRoad = sideRoadInfo(car.x, car.z)
+  const onSideRoad = distance > 9 && sideRoad.dist < sideRoad.halfWidth + 9
+  let slope = -gravity * dir.y * (dir.x * sin - dir.z * cos)
+  if (onSideRoad) {
+    const h0 = ground(car.x, car.z)
+    const h1 = ground(car.x + (sin * 0.5) / meters, car.z - (cos * 0.5) / meters)
+    slope = -gravity * clamp((h1 - h0) / 0.5, -0.5, 0.5)
+  }
   // The car's centre stays within 7 map units even against the widest
   // guardrail or wall. Only open runoff reaches the softer outer strip.
-  const distance = Math.abs((car.x - p.x) * right.x + (car.z - p.z) * right.z)
-  const verge = smooth(distance, 7, 8)
-  const material = surface(car.s)
+  const verge = onSideRoad ? smooth(sideRoad.dist, sideRoad.halfWidth, sideRoad.halfWidth + 1.5) : smooth(distance, 7, 8)
+  const material = onSideRoad ? 'Gravel' : surface(car.s)
   const damp = material === 'Gravel' ? smooth(moisture(p.x,p.z),.33,.94) : 0
   // Affect peak tire adhesion most. Once the tires slide through the
   // surface film, shearing loose aggregate accounts for most resistance.
   const adhesion = 1 - .88*Math.max(car.skid,car.lock)
   const load = lerp(1,car.verticalLoad,.17*adhesion)
-  const grip = gravity * lerp(friction[material]*(1+(.004-.031*damp)*adhesion), 0.92, verge)*load
+  const grip = (spec?.gripScale ?? 1) * gravity * lerp(friction[material]*(1+(.004-.031*damp)*adhesion), 0.92, verge)*load
   // Work spent pushing soft soil aside, plus the speed-dependent cost
   // of clearing water. Ramp in from rest without changing hill starts.
   const plough = damp * (.07 + damp * .0005 * u * u * smooth(Math.abs(u), 14, 24))
   const drag = 0.34 + 0.0024 * u * u + verge * (1 + Math.abs(u) * 0.5) + plough
-  const lateral = integrate(car, input, grip, slope, drag, material === 'Gravel')
+  const lateral = integrate(car, input, grip, slope, drag, material === 'Gravel', spec)
   car.impact *= Math.exp(-14*step)
   const hit = contact(car)
 
@@ -301,20 +338,12 @@ export function drive(car: Car, input: Input) {
   const surge = (velocity - Math.hypot(u, v)) / step
 
   const alongRoad = (dir.x * sin - dir.z * cos) * u + (dir.x * cos + dir.z * sin) * v
-  // Count sustained travel against the route, even in a forward gear.
-  // A backwards-facing car can still be sliding down the course.
-  const progress = car.direction === 'clockwise' ? alongRoad : -alongRoad
-  car.wrongWayTicks = progress < -0.5 ? car.wrongWayTicks + 1 : 0
+  car.wrongWayTicks = 0
   car.recovered = false
-  if (car.wrongWayTicks * step >= 3) {
-    const { mudLeft, mudRight } = car
-    Object.assign(car, spawn(car.s, car.direction, car), { mudLeft, mudRight, recovered: true })
-    return hit
-  }
 
   // Drive a damped suspension spring with vertical acceleration over
   // crests and dips. Keep the wheels on the deck and move the sprung mass.
-  const bump = clamp(((dir.y - car.grade) * alongRoad) / step, -12, 12)
+  const bump = onSideRoad ? 0 : clamp(((dir.y - car.grade) * alongRoad) / step, -12, 12)
   car.grade = dir.y
   suspend(car,step,bump,surge*Math.sign(u),lateral)
 

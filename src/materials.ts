@@ -847,8 +847,25 @@ export const shrineRelief = normalTile('shrine')
 export const waysideAtlas = paint('wayside', 1, 8)
 export const waysideSurface = surfaceTile('wayside')
 
+import { getSelectedCarId } from './cars.ts'
+
 export function preloadScene(signal: AbortSignal) {
-  return preloadAssets([...Object.values(models), ...Object.values(finishes), ...artwork.values()], signal)
+  const carId = getSelectedCarId()
+  const carUrl =
+    carId === 'mclaren'
+      ? models.mclaren
+      : carId === 'bugatti'
+        ? models.bugatti
+        : carId === 'corsa'
+          ? new URL('/models/0.car', location.origin)
+          : carId === 'falco'
+            ? new URL('/models/1.car', location.origin)
+            : carId === 'strale'
+              ? new URL('/models/2.car', location.origin)
+              : models.car
+  const list = [carUrl, models.boats, models.mountains]
+  if (carId === 'r34') list.push(models.driver, ...Object.values(finishes))
+  return preloadAssets([...list, ...artwork.values()], signal)
 }
 
 // Decode only when entering the world. Keep the same bytes for the HTML

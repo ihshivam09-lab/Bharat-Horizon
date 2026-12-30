@@ -1,5 +1,6 @@
 import * as T from 'three'
 import { roadReflection, uploadArtwork } from './materials.ts'
+import { type CarId, getSelectedCarId } from './cars.ts'
 import { Props, V, windTime } from './geometry.ts'
 import { loadCar } from './chase.ts'
 import { bakeAmbient } from './ambientOcclusion.ts'
@@ -19,7 +20,12 @@ export function worldRenderer(canvas: HTMLCanvasElement, antialias = false) {
 }
 
 // The game and the offline aerial photograph share placement, materials and lighting.
-export async function buildWorld(renderer: T.WebGLRenderer, progress: (fraction: number) => void, aerial = false) {
+export async function buildWorld(
+  renderer: T.WebGLRenderer,
+  progress: (fraction: number) => void,
+  aerial = false,
+  carId: CarId = getSelectedCarId()
+) {
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = T.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
@@ -52,7 +58,7 @@ export async function buildWorld(renderer: T.WebGLRenderer, progress: (fraction:
     if (node !== sun && node !== sun.target && node !== sky) node.matrixAutoUpdate = false
   })
   const [vehicle, floatBoats, reflectMountains] = await Promise.all([
-    loadCar(probe.texture), moorings(scene, probe.texture), mountains(scene),
+    loadCar(probe.texture, carId), moorings(scene, probe.texture), mountains(scene),
     uploadArtwork(renderer, progress)
   ])
   scene.add(vehicle.car)
