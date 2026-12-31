@@ -34,7 +34,7 @@ jobs:
         run: npm install --no-save electron electron-builder
 
       - name: Build Windows Installer & Portable EXE
-        run: npx electron-builder --config electron-builder.json --win nsis portable
+        run: npx electron-builder --config electron-builder.json --win nsis portable --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
@@ -58,8 +58,8 @@ jobs:
           body: |
             Bharat Horizon v 1.0.3 — Standalone Offline Windows PC Edition (No browser or local server required).
 
-            - **Installer (`nsis`):** `Bharat Horizon 1.0.3 (nsis).exe` — Installs with Desktop & Start Menu shortcuts.
-            - **Portable (`portable`):** `Bharat Horizon 1.0.3 (portable).exe` — Double-click and play directly without installing.
+            - **Installer:** `Bharat Horizon Setup 1.0.3.exe` — Installs with Desktop & Start Menu shortcuts.
+            - **Portable:** `Bharat Horizon Portable 1.0.3.exe` — Double-click and play directly without installing.
           files: release-pc/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

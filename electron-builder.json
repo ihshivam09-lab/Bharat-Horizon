@@ -22,15 +22,18 @@
         "arch": ["x64"]
       }
     ],
-    "icon": "electron/icon.png",
-    "artifactName": "Bharat Horizon ${version} (${target}).${ext}"
+    "icon": "electron/icon.png"
   },
   "nsis": {
     "oneClick": false,
     "allowToChangeInstallationDirectory": true,
     "createDesktopShortcut": true,
     "createStartMenuShortcut": true,
-    "shortcutName": "Bharat Horizon"
+    "shortcutName": "Bharat Horizon",
+    "artifactName": "Bharat Horizon Setup ${version}.${ext}"
+  },
+  "portable": {
+    "artifactName": "Bharat Horizon Portable ${version}.${ext}"
   },
   "linux": {
     "target": ["AppImage"],
