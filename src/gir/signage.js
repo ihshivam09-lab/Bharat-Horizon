@@ -117,11 +117,12 @@ function destination(c,sheet,name){
   box(c,.132,.211,.374,.442,.023,'#104577')
   roadType(c,'SP',.319,.329,.152,.288,white,12)
   roadType(c,'24',.319,.535,.164,.288,white,11)
-  const split=name.lastIndexOf(' ')
-  if(name.length>13&&split>0){
-    roadType(c,name.slice(0,split),1.405,h/2-.138,.207,1.56,white)
-    roadType(c,name.slice(split+1),1.405,h/2+.134,.207,1.56,white)
-  }else roadType(c,name,1.405,h/2,.238,1.575,white)
+  const text=String(name??'')
+  const split=text.lastIndexOf(' ')
+  if(text.length>13&&split>0){
+    roadType(c,text.slice(0,split),1.405,h/2-.138,.207,1.56,white)
+    roadType(c,text.slice(split+1),1.405,h/2+.134,.207,1.56,white)
+  }else roadType(c,text,1.405,h/2,.238,1.575,white)
   polygon(c,[[2.426,.691],[2.426,.397],[2.278,.441],[2.488,.157],
     [2.698,.441],[2.55,.397],[2.55,.691]],white)
 }
