@@ -1,0 +1,65 @@
+name: Build PC Game (Windows EXE)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Bharat Horizon PC (Windows EXE)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: Build web bundle
+        run: npm run build
+
+      - name: Install Electron & Electron Builder
+        run: npm install --no-save electron electron-builder
+
+      - name: Build Windows Installer & Portable EXE
+        run: npx electron-builder --config electron-builder.json --win nsis portable
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: List built EXE files
+        shell: bash
+        run: ls -lh release-pc/*.exe
+
+      - name: Upload PC EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bharat Horizon v 1.0.3 (Windows PC)
+          path: release-pc/*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release (Direct EXE Download)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.3
+          name: Bharat Horizon v 1.0.3 (Windows PC)
+          body: |
+            Bharat Horizon v 1.0.3 — Standalone Offline Windows PC Edition (No browser or local server required).
+
+            - **Installer (`nsis`):** `Bharat Horizon 1.0.3 (nsis).exe` — Installs with Desktop & Start Menu shortcuts.
+            - **Portable (`portable`):** `Bharat Horizon 1.0.3 (portable).exe` — Double-click and play directly without installing.
+          files: release-pc/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,41 @@
+{
+  "appId": "com.shivamraj.bharathorizon.pc",
+  "productName": "Bharat Horizon",
+  "copyright": "Copyright © 2026 Shivam Raj",
+  "directories": {
+    "output": "release-pc",
+    "buildResources": "electron"
+  },
+  "files": [
+    "dist/client/**/*",
+    "electron/**/*",
+    "package.json"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "electron/icon.png",
+    "artifactName": "Bharat Horizon ${version} (${target}).${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Bharat Horizon"
+  },
+  "linux": {
+    "target": ["AppImage"],
+    "category": "Game",
+    "icon": "electron/icon.png",
+    "artifactName": "Bharat-Horizon-${version}-linux.${ext}"
+  }
+}
