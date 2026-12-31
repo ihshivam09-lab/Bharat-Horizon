@@ -990,14 +990,17 @@ body.mapping :is(header, #north, #lap-hud, #speedometer, #pedals, #mobile-quick,
 }
 #actions svg { width: 21px; }
 #play,
-#copy-link {
+#copy-link,
+#go-mobile-web {
   background: #ffbd38;
   color: #0d2127;
-  font: 850 20px system-ui;
-  min-width: 210px;
+  font: 850 18px system-ui;
+  min-width: 230px;
+  border-radius: 999px;
+  cursor: pointer;
 }
-:is(#play, #copy-link):is(:hover, :focus-visible) { background: #ffd269; }
-:is(#play, #copy-link):active { background: #ffac1a; }
+:is(#play, #copy-link, #go-mobile-web):is(:hover, :focus-visible) { background: #ffd269; }
+:is(#play, #copy-link, #go-mobile-web):active { background: #ffac1a; }
 #mobile-notice {
   background: transparent;
   color: white;
@@ -1033,13 +1036,11 @@ body.mapping :is(header, #north, #lap-hud, #speedometer, #pedals, #mobile-quick,
   font: 650 15px system-ui;
   padding: 0 16px;
 }
-#mobile-notice #copy-link {
+#mobile-notice #copy-link,
+#mobile-notice #go-mobile-web {
   gap: 8px;
   font: 800 17px system-ui;
-}
-#mobile-notice button:last-child {
-  margin-top: 8px;
-  color: #d3e2e4;
+  color: #0d2127;
 }
 @media (max-height: 500px) {
   #mobile-notice form > svg { display: none; }

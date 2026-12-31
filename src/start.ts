@@ -3,25 +3,21 @@ const mobile =
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
   matchMedia('(any-pointer: coarse)').matches
 
-document.querySelector('#mobile-notice')?.remove()
-
-async function lockLandscape() {
-  if (!mobile) return
-  try {
-    await document.documentElement.requestFullscreen?.()
-  } catch { /* Fullscreen may be blocked outside user gesture. */ }
-  try {
-    await (screen.orientation as unknown as { lock?: (o: string) => Promise<void> })?.lock?.('landscape')
-  } catch { /* Orientation lock may not be supported on all browsers. */ }
+const mobileNotice = document.querySelector<HTMLDialogElement>('#mobile-notice')
+if (mobile && mobileNotice) {
+  document.querySelector<HTMLElement>('#loading')?.setAttribute('hidden', '')
+  const goBtn = document.querySelector<HTMLButtonElement>('#go-mobile-web')
+  goBtn?.addEventListener('click', () => {
+    location.href = 'https://bharathorizon4mobile.vercel.app/'
+  })
+  mobileNotice.addEventListener('cancel', e => e.preventDefault())
+  mobileNotice.showModal()
+} else {
+  mobileNotice?.remove()
+  const { sound } = await import('./sound.ts')
+  const audio = sound()
+  const { startGame } = await import('./main.ts')
+  await startGame(audio)
 }
-
-window.addEventListener('pointerdown', () => {
-  void lockLandscape()
-}, { once: true })
-
-const { sound } = await import('./sound.ts')
-const audio = sound()
-const { startGame } = await import('./main.ts')
-await startGame(audio)
 
 export {}
