@@ -45,7 +45,7 @@ jobs:
       - name: Upload PC EXE Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Bharat Horizon v 1.0.3 (Windows PC)
+          name: Bharat Horizon v 1.0.7 (Windows PC)
           path: release-pc/*.exe
           if-no-files-found: error
           retention-days: 30
@@ -53,13 +53,13 @@ jobs:
       - name: Publish GitHub Release (Direct EXE Download)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3
-          name: Bharat Horizon v 1.0.3 (Windows PC)
+          tag_name: v1.0.7
+          name: Bharat Horizon v 1.0.7 (Windows PC)
           body: |
-            Bharat Horizon v 1.0.3 — Standalone Offline Windows PC Edition (No browser or local server required).
+            Bharat Horizon v 1.0.7 — Standalone Offline Windows PC Edition (Fixed Menu & Responsive Buttons).
 
-            - **Installer:** `Bharat Horizon Setup 1.0.3.exe` — Installs with Desktop & Start Menu shortcuts.
-            - **Portable:** `Bharat Horizon Portable 1.0.3.exe` — Double-click and play directly without installing.
+            - **Installer:** `Bharat Horizon Setup 1.0.7.exe` — Installs with Desktop & Start Menu shortcuts.
+            - **Portable:** `Bharat Horizon Portable 1.0.7.exe` — Double-click and play directly without installing.
           files: release-pc/*.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
