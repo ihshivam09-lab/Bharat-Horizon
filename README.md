@@ -12,10 +12,10 @@
 | Platform | Link |
 | --- | --- |
 | **PC Web (Live)** | https://bharathorizon.vercel.app |
-| **Windows PC Installer (v1.0.7)** | [Download Setup `.exe`](https://github.com/ihshivam09-lab/Bharat-Horizon/releases/download/v1.0.7/Bharat.Horizon.Setup.1.0.7.exe) |
-| **Windows PC Portable (v1.0.7)** | [Download Portable `.exe`](https://github.com/ihshivam09-lab/Bharat-Horizon/releases/download/v1.0.7/Bharat.Horizon.Portable.1.0.7.exe) |
+| **Windows PC Installer (v1.0.8)** | [Download Setup `.exe`](https://github.com/ihshivam09-lab/Bharat-Horizon/releases/download/v1.0.8/Bharat.Horizon.Setup.1.0.8.exe) |
+| **Windows PC Portable (v1.0.8)** | [Download Portable `.exe`](https://github.com/ihshivam09-lab/Bharat-Horizon/releases/download/v1.0.8/Bharat.Horizon.Portable.1.0.8.exe) |
 | **Mobile Web (Live)** | https://bharathorizon4mobile.vercel.app |
-| **Android APK (v1.0.7)** | [Download Signed `.apk`](https://github.com/ihshivam09-lab/Bharat-Horizon-4-Mobile/releases/download/v1.0.7/Bharat.Horizon.v.1.0.7.apk) |
+| **Android APK (v1.0.8)** | [Download Signed `.apk`](https://github.com/ihshivam09-lab/Bharat-Horizon-4-Mobile/releases/download/v1.0.8/Bharat.Horizon.v.1.0.8.apk) |
 
 **Bharat Horizon** is a high-graphic 3D WebGL & Electron PC car racing and open-road driving game built with **TypeScript** and **Three.js**. Drive across scenic Indian-inspired landscapes, earn coins through races and daily missions, unlock faster supercars, and play your own music straight from your device.
 
