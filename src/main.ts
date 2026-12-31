@@ -735,7 +735,10 @@ async function prepareDrive() {
   // Exercise the single-sample path before switching quality in motion.
   const warmup = new T.WebGLRenderTarget(16, 16, filmFormat(renderer))
   renderer.setRenderTarget(warmup)
-  await renderer.compileAsync(scene, camera)
+  await Promise.race([
+    renderer.compileAsync(scene, camera).catch(() => {}),
+    new Promise<void>(resolve => setTimeout(resolve, 800))
+  ])
   renderer.render(scene, camera)
   renderer.setRenderTarget(null)
   warmup.dispose()
